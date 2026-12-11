@@ -29,4 +29,4 @@ Things found while writing these labs:
 
 ## License
 
-Text and docs: [CC-BY-4.0](LICENSE). Scripts and code: [Apache-2.0](LICENSE-CODE).
+Text and docs: [CC-BY-4.0](LICENSE). Scripts and code: [Apache-2.0](LICENSES/Apache-2.0.txt).
