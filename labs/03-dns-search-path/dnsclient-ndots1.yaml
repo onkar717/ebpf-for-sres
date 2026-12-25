@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnsclient-ndots1
+  namespace: dns-lab
+spec:
+  containers:
+  - name: dnsclient
+    image: wbitt/network-multitool
+  dnsConfig:
+    options:
+    - name: ndots
+      value: "1"

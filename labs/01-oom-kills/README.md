@@ -84,4 +84,4 @@ What to take from it: PAGES tells you the size of the box the process was in, no
 
 ## Upstream
 
-The gadget docs didn't explain PAGES and showed old columns. Proposed fix: inspektor-gadget#6054 (open).
+The gadget docs didn't explain PAGES and showed old columns. Fixed in inspektor-gadget#6054 (merged 17 Dec 2026).

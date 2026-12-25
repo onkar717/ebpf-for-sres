@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: slow-writer
+  namespace: disk-lab
+spec:
+  containers:
+  - name: writer
+    image: ubuntu
+    command: ["sh", "-c", "while true; do dd if=/dev/zero of=/tmp/data bs=4k count=500 oflag=dsync 2>/dev/null; done"]

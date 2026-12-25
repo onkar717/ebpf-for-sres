@@ -9,6 +9,8 @@ Everything here was run on real hardware. The output in each lab is copied from 
 | Lab | Problem | Tool |
 |---|---|---|
 | [01-oom-kills](labs/01-oom-kills/) | A container gets OOM killed. What does PAGES mean, and why is it 4GiB for a 128Mi pod? | Inspektor Gadget `trace_oomkill` |
+| [03-dns-search-path](labs/03-dns-search-path/) | One curl to an external host sends eight DNS queries. Why, and what ndots changes. | Inspektor Gadget `trace_dns` |
+| [04-slow-disk-writes](labs/04-slow-disk-writes/) | A pod's writes are slow. Which pod, is the disk slow, and why top_blockio blames PID 0. | Inspektor Gadget `trace_fsslower`, `top_file`, `profile_blockio`, `top_blockio` |
 
 ## Setup
 
@@ -24,7 +26,9 @@ What I used:
 
 Things found while writing these labs:
 
-- inspektor-gadget#6054: trace_oomkill docs, explain PAGES and refresh output
+- inspektor-gadget#6054 (merged): trace_oomkill docs, explain PAGES and refresh output
+- inspektor-gadget#6115 (open): rename the trace_fsslower data source from `malloc` to `fsslower`, fill in the profile_blockio description
+- cilium/tetragon#6254 (merged): enforcement guide fixes for multi-node clusters
 - inspektor-gadget#6037: confirmation that new containers are missed on Ubuntu 7.0 kernels (kernel regression, fixed in main by #6038)
 
 ## License

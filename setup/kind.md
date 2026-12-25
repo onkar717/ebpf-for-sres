@@ -66,6 +66,21 @@ If kubelet is already stuck on a stalled pull, restarting the runtime in the nod
 docker exec ig-lab-control-plane sh -c 'systemctl restart containerd && systemctl restart kubelet'
 ```
 
+## "too many open files" from a gadget
+
+With more than one kind cluster on a machine, gadgets can fail with:
+
+```
+couldn't initialize inotify: too many open files
+```
+
+A new kind or minikube node can also exit right after it starts, with `Failed to create control group inotify object: Too many open files` in its log. Ubuntu's default `fs.inotify.max_user_instances` is 128. Raise it, and keep it across reboots:
+
+```bash
+sudo sysctl fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288
+printf 'fs.inotify.max_user_instances=512\nfs.inotify.max_user_watches=524288\n' | sudo tee /etc/sysctl.d/99-inotify.conf
+```
+
 ## Ubuntu 7.0 kernels and `ig`
 
 On Ubuntu kernels from 7.0.0-38, `ig` v0.59.0 misses most containers started after it (kernel regression, inspektor-gadget#6037). On my 8-CPU laptop it saw 3 of 10 new containers. `ig` built from main (with #6038) saw 10 of 10. If a gadget shows nothing for a container you just started, start the container first, or use a build that has the fix.
