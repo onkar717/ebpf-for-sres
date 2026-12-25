@@ -40,7 +40,7 @@ ig-lab-control-plane  oomkill-demo   oomkill-demo-5b8545d578-9rkl2  busybox     
 
 `COMM` is the process that asked for memory, `TCOMM` the one the kernel killed. Here they're the same `tail`. They don't have to be: a process can trigger the OOM and a bigger one next to it gets killed.
 
-Kubernetes sees it too on this version: the container restarted and `lastState.terminated.reason` is `OOMKilled`. With cgroup v2 and Kubernetes 1.28+, the whole container is killed (`memory.oom.group`), not only the process. On older setups only PID 1 dying was reported, and a killed child process was invisible to Kubernetes. That's where this gadget earns its keep.
+Kubernetes sees it too on this version: the container restarted and `lastState.terminated.reason` is `OOMKilled`. With cgroup v2 and Kubernetes 1.28+, the kubelet sets `memory.oom.group`, so the whole container is killed, not only the process ([kubernetes#117793](https://github.com/kubernetes/kubernetes/pull/117793)). Since 1.32 a cluster can turn this off with the kubelet setting `singleProcessOOMKill: true` ([kubernetes#126096](https://github.com/kubernetes/kubernetes/pull/126096)). On older setups only PID 1 dying was reported, and a killed child process was invisible to Kubernetes. That's where this gadget earns its keep.
 
 ## PAGES is not what you think
 
